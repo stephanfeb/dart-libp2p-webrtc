@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Native: libdatachannel v0.25.0 and Mbed TLS 3.6.8 (a security release).
+  Bindings regenerated: `rtcConfiguration` gained fields in 0.25.0, so they
+  must move together with the native library.
+
 ## 0.1.0
 
 First release.
