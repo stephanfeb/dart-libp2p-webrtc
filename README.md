@@ -215,8 +215,8 @@ over any authenticated stream), `WebRtcConn` and `WebRtcStream`.
 - **The swarm** adopts these connections without running its upgrader
   (dart_libp2p 4.9.0's `UpgradedTransportConn`); they report `/webrtc` as
   their muxer, as js-libp2p does.
-- **Native:** libdatachannel v0.24.6 built for data channels only (no media,
-  no WebSocket), DTLS 1.2 through Mbed TLS 3.6.7, linked into one shared
+- **Native:** libdatachannel v0.25.0 built for data channels only (no media,
+  no WebSocket), DTLS 1.2 through Mbed TLS 3.6.8, linked into one shared
   library per platform. Callbacks only carry ids; data is pulled
   synchronously, so no native pointers outlive a callback.
 

@@ -75,8 +75,8 @@ waiting on a relay dial to the same peer would wait on itself.
 
 ## The native layer
 
-libdatachannel v0.24.6 is built for data channels only: no media, no
-WebSocket, DTLS through Mbed TLS 3.6.7. libjuice does ICE and usrsctp does
+libdatachannel v0.25.0 is built for data channels only: no media, no
+WebSocket, DTLS through Mbed TLS 3.6.8. libjuice does ICE and usrsctp does
 SCTP. The package's build hook runs CMake and Ninja for the target and
 links everything into one shared library.
 

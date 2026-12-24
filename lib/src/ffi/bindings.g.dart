@@ -133,8 +133,8 @@ external bool rtcIsOpen(int id);
 @ffi.Native<ffi.Int Function(ffi.Int)>()
 external int rtcMaxMessageSize(int id);
 
-@ffi.Native<ffi.Void Function()>()
-external void rtcPreload();
+@ffi.Native<ffi.Bool Function()>()
+external bool rtcPreload();
 
 @ffi.Native<
   ffi.Int Function(ffi.Int, ffi.Pointer<ffi.Char>, ffi.Pointer<ffi.Int>)
@@ -280,6 +280,12 @@ final class rtcConfiguration extends ffi.Struct {
   set certificateType(rtcCertificateType value) =>
       certificateTypeAsInt = value.value;
 
+  external ffi.Pointer<ffi.Char> certificatePemFile;
+
+  external ffi.Pointer<ffi.Char> keyPemFile;
+
+  external ffi.Pointer<ffi.Char> keyPemPass;
+
   @ffi.UnsignedInt()
   external int iceTransportPolicyAsInt;
 
@@ -312,6 +318,9 @@ final class rtcConfiguration extends ffi.Struct {
   @ffi.Int()
   external int maxMessageSize;
 
+  @ffi.Bool()
+  external bool disableFingerprintVerification;
+
   static ffi.Pointer<rtcConfiguration> $allocate(
     ffi.Allocator $allocator, {
     required ffi.Pointer<ffi.Pointer<ffi.Char>> iceServers,
@@ -319,6 +328,9 @@ final class rtcConfiguration extends ffi.Struct {
     required ffi.Pointer<ffi.Char> proxyServer,
     required ffi.Pointer<ffi.Char> bindAddress,
     required rtcCertificateType certificateType,
+    required ffi.Pointer<ffi.Char> certificatePemFile,
+    required ffi.Pointer<ffi.Char> keyPemFile,
+    required ffi.Pointer<ffi.Char> keyPemPass,
     required rtcTransportPolicy iceTransportPolicy,
     required bool enableIceTcp,
     required bool enableIceUdpMux,
@@ -328,12 +340,16 @@ final class rtcConfiguration extends ffi.Struct {
     required int portRangeEnd,
     required int mtu,
     required int maxMessageSize,
+    required bool disableFingerprintVerification,
   }) => $allocator<rtcConfiguration>()
     ..ref.iceServers = iceServers
     ..ref.iceServersCount = iceServersCount
     ..ref.proxyServer = proxyServer
     ..ref.bindAddress = bindAddress
     ..ref.certificateType = certificateType
+    ..ref.certificatePemFile = certificatePemFile
+    ..ref.keyPemFile = keyPemFile
+    ..ref.keyPemPass = keyPemPass
     ..ref.iceTransportPolicy = iceTransportPolicy
     ..ref.enableIceTcp = enableIceTcp
     ..ref.enableIceUdpMux = enableIceUdpMux
@@ -342,7 +358,8 @@ final class rtcConfiguration extends ffi.Struct {
     ..ref.portRangeBegin = portRangeBegin
     ..ref.portRangeEnd = portRangeEnd
     ..ref.mtu = mtu
-    ..ref.maxMessageSize = maxMessageSize;
+    ..ref.maxMessageSize = maxMessageSize
+    ..ref.disableFingerprintVerification = disableFingerprintVerification;
 }
 
 typedef rtcDataChannelCallbackFunc =
@@ -388,6 +405,39 @@ typedef rtcErrorCallbackFunc =
         )
       >
     >;
+typedef rtcFrameCallbackFunc =
+    ffi.Pointer<
+      ffi.NativeFunction<
+        ffi.Void Function(
+          ffi.Int tr,
+          ffi.Pointer<ffi.Char> data,
+          ffi.Int size,
+          ffi.Pointer<rtcFrameInfo> info,
+          ffi.Pointer<ffi.Void> ptr,
+        )
+      >
+    >;
+
+final class rtcFrameInfo extends ffi.Struct {
+  @ffi.Uint32()
+  external int timestamp;
+
+  @ffi.Uint8()
+  external int payloadType;
+
+  @ffi.Double()
+  external double timestampSeconds;
+
+  static ffi.Pointer<rtcFrameInfo> $allocate(
+    ffi.Allocator $allocator, {
+    required int timestamp,
+    required int payloadType,
+    required double timestampSeconds,
+  }) => $allocator<rtcFrameInfo>()
+    ..ref.timestamp = timestamp
+    ..ref.payloadType = payloadType
+    ..ref.timestampSeconds = timestampSeconds;
+}
 
 enum rtcGatheringState {
   RTC_GATHERING_NEW(0),
